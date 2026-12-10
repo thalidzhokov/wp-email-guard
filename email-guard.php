@@ -29,3 +29,4 @@ require_once EMAIL_GUARD_DIR . 'includes/class-plugin.php';
 add_action('plugins_loaded', static function (): void {
 	Email_Guard\Plugin::instance()->init();
 });
+
