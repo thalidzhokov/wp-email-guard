@@ -1,0 +1,53 @@
+# Copyright (C) 2026 Albert Thalidzhokov
+# This file is distributed under the same license as the Email Guard plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Email Guard 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/thalidzhokov/wp-email-guard\n"
+"Last-Translator: Albert Thalidzhokov\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: email-guard\n"
+
+msgid "Email Guard"
+msgstr "Email Guard"
+
+msgid "Blocks registration, comments, and email changes when the address is on the Postalon blacklist."
+msgstr "Блокирует регистрацию, комментарии и смену почты, если адрес есть в чёрном списке Postalon."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Settings saved."
+msgstr "Настройки сохранены."
+
+msgid "Save settings"
+msgstr "Сохранить настройки"
+
+msgid "Registration"
+msgstr "Регистрация"
+
+msgid "Form on the site, wp-login.php, social sign-up, and Users → Add New."
+msgstr "Форма на сайте, wp-login.php, соцвход и Пользователи → Добавить нового."
+
+msgid "Comments"
+msgstr "Комментарии"
+
+msgid "Author email on a comment. For a logged-in user this is the account email."
+msgstr "Почта автора комментария. У вошедшего пользователя это почта аккаунта."
+
+msgid "Email change"
+msgstr "Смена почты"
+
+msgid "Profile and user edit in the admin, and any other change of the account email."
+msgstr "Профиль и редактирование пользователя в админке, и любое другое изменение почты аккаунта."
+
+msgid "Checks the address against the <a href=\"%s\">Postalon blacklist</a>. A listed domain blocks every mailbox on it. If Postalon does not answer, the action is allowed. The answer is kept for one day."
+msgstr "Проверяет адрес по <a href=\"%s\">чёрному списку Postalon</a>. Домен из списка закрывает все ящики на нём. Если Postalon не ответил, действие разрешается. Ответ хранится сутки."
+
+msgid "<strong>Error:</strong> This email address cannot be used."
+msgstr "<strong>Ошибка:</strong> Этот адрес использовать нельзя."

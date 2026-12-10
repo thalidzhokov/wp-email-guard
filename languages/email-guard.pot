@@ -1,0 +1,52 @@
+# Copyright (C) 2026 Albert Thalidzhokov
+# This file is distributed under the same license as the Email Guard plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Email Guard 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/thalidzhokov/wp-email-guard\n"
+"Language-Team: English\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: email-guard\n"
+
+msgid "Email Guard"
+msgstr ""
+
+msgid "Blocks registration, comments, and email changes when the address is on the Postalon blacklist."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Settings saved."
+msgstr ""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Registration"
+msgstr ""
+
+msgid "Form on the site, wp-login.php, social sign-up, and Users → Add New."
+msgstr ""
+
+msgid "Comments"
+msgstr ""
+
+msgid "Author email on a comment. For a logged-in user this is the account email."
+msgstr ""
+
+msgid "Email change"
+msgstr ""
+
+msgid "Profile and user edit in the admin, and any other change of the account email."
+msgstr ""
+
+msgid "Checks the address against the <a href=\"%s\">Postalon blacklist</a>. A listed domain blocks every mailbox on it. If Postalon does not answer, the action is allowed. The answer is kept for one day."
+msgstr ""
+
+msgid "<strong>Error:</strong> This email address cannot be used."
+msgstr ""
