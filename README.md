@@ -41,6 +41,14 @@ Or clone:
 git clone https://github.com/thalidzhokov/wp-email-guard.git wp-content/plugins/email-guard
 ```
 
+### Tests
+
+```bash
+docker compose exec -T php php /var/www/html/wp-content/plugins/email-guard/tests/run.php
+```
+
+See [tests/README.md](tests/README.md).
+
 ### Release zip
 
 Build a WordPress.org-ready archive (no `.git`, no `tests/`, no `bin/`):
@@ -107,6 +115,14 @@ GPLv2 or later. See `license.txt`.
 ```bash
 git clone https://github.com/thalidzhokov/wp-email-guard.git wp-content/plugins/email-guard
 ```
+
+### Тесты
+
+```bash
+docker compose exec -T php php /var/www/html/wp-content/plugins/email-guard/tests/run.php
+```
+
+См. [tests/README.md](tests/README.md).
 
 ### Релизный zip
 
