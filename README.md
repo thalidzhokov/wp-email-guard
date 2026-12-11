@@ -41,6 +41,18 @@ Or clone:
 git clone https://github.com/thalidzhokov/wp-email-guard.git wp-content/plugins/email-guard
 ```
 
+### Release zip
+
+Build a WordPress.org-ready archive (no `.git`, no `tests/`, no `bin/`):
+
+```bash
+php bin/build-zip.php
+```
+
+Output: `releases/email-guard-{version}.zip` (folder root inside the zip is `email-guard/`).
+
+Upload that zip on https://wordpress.org/plugins/developers/add/
+
 ### Nested repository
 
 This directory is its own Git repository and also lives inside the site repository. The site repository stores the plugin files as normal files. The plugin `.git` stays.
@@ -95,6 +107,18 @@ GPLv2 or later. See `license.txt`.
 ```bash
 git clone https://github.com/thalidzhokov/wp-email-guard.git wp-content/plugins/email-guard
 ```
+
+### Релизный zip
+
+Сборка архива для wordpress.org (без `.git`, без `tests/`, без `bin/`):
+
+```bash
+php bin/build-zip.php
+```
+
+Результат: `releases/email-guard-{version}.zip` (внутри корень папки `email-guard/`).
+
+Этот zip загружают на https://ru.wordpress.org/plugins/developers/add/
 
 ### Вложенный репозиторий
 
