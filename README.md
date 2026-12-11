@@ -41,6 +41,24 @@ Or clone:
 git clone https://github.com/thalidzhokov/wp-email-guard.git wp-content/plugins/email-guard
 ```
 
+### Nested repository
+
+This directory is its own Git repository and also lives inside the site repository. The site repository stores the plugin files as normal files. The plugin `.git` stays.
+
+The site `.gitignore` ignores this plugin's `.git/`, `.gitignore`, `.gitattributes`, `bin/`, `tests/`, and `releases/`.
+
+The first time the plugin files are not yet in the site index, add them from the site repository root like this. `git add` of this directory while `.git` is in place stores one gitlink (mode 160000) and does not store the file contents.
+
+```bash
+mv wordpress/wp-content/plugins/email-guard/.git /tmp/email-guard-dotgit
+git add -- wordpress/wp-content/plugins/email-guard
+mv /tmp/email-guard-dotgit wordpress/wp-content/plugins/email-guard/.git
+```
+
+On Windows PowerShell, use `Move-Item` and `$env:TEMP\email-guard-dotgit` instead of `mv` and `/tmp/email-guard-dotgit`.
+
+Later commits of files already in the site index keep `.git` in place.
+
 ### License
 
 GPLv2 or later. See `license.txt`.
@@ -77,6 +95,24 @@ GPLv2 or later. See `license.txt`.
 ```bash
 git clone https://github.com/thalidzhokov/wp-email-guard.git wp-content/plugins/email-guard
 ```
+
+### Вложенный репозиторий
+
+Эта папка — отдельный git-репозиторий и одновременно часть репозитория сайта. Репозиторий сайта хранит файлы плагина как обычные файлы. `.git` плагина остаётся.
+
+В `.gitignore` сайта игнорируются `.git/`, `.gitignore`, `.gitattributes`, `bin/`, `tests/` и `releases/` этого плагина.
+
+Первый раз, когда файлов ещё нет в индексе сайта, их добавляют из корня репозитория сайта так. `git add` этого каталога при лежащем на месте `.git` записывает одну ссылку (режим 160000) и не сохраняет содержимое файлов.
+
+```bash
+mv wordpress/wp-content/plugins/email-guard/.git /tmp/email-guard-dotgit
+git add -- wordpress/wp-content/plugins/email-guard
+mv /tmp/email-guard-dotgit wordpress/wp-content/plugins/email-guard/.git
+```
+
+В Windows PowerShell вместо `mv` и `/tmp/email-guard-dotgit` — `Move-Item` и `$env:TEMP\email-guard-dotgit`.
+
+Следующие коммиты файлов, которые уже есть в индексе сайта, делают с `.git` на месте.
 
 ### Лицензия
 
