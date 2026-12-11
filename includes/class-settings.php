@@ -7,23 +7,34 @@ defined('ABSPATH') || exit;
 final class Settings {
 	public const OPTION_KEY = 'email_guard_settings';
 
-	public const CHECK_REGISTRATION = 'check_registration';
+	public const CHECK_SITE_FORM = 'check_site_form';
+	public const CHECK_WP_LOGIN = 'check_wp_login';
+	public const CHECK_SOCIAL = 'check_social';
+	public const CHECK_ADMIN_NEW = 'check_admin_new';
 	public const CHECK_COMMENTS = 'check_comments';
 	public const CHECK_PROFILE = 'check_profile';
 
 	/**
-	 * @return array{check_registration: bool, check_comments: bool, check_profile: bool}
+	 * Older installs stored one switch for every way a user is created.
+	 */
+	private const LEGACY_REGISTRATION = 'check_registration';
+
+	/**
+	 * @return array<string, bool>
 	 */
 	public static function defaults(): array {
 		return [
-			self::CHECK_REGISTRATION => true,
+			self::CHECK_SITE_FORM => true,
+			self::CHECK_WP_LOGIN => true,
+			self::CHECK_SOCIAL => true,
+			self::CHECK_ADMIN_NEW => true,
 			self::CHECK_COMMENTS => true,
 			self::CHECK_PROFILE => true,
 		];
 	}
 
 	/**
-	 * @return array{check_registration: bool, check_comments: bool, check_profile: bool}
+	 * @return array<string, bool>
 	 */
 	public static function all(): array {
 		$stored = get_option(self::OPTION_KEY, null);
@@ -32,6 +43,22 @@ final class Settings {
 		}
 
 		$settings = self::defaults();
+		$create_keys = self::create_keys();
+		$has_create_key = false;
+		foreach ($create_keys as $key) {
+			if (array_key_exists($key, $stored)) {
+				$has_create_key = true;
+				break;
+			}
+		}
+
+		if (!$has_create_key && array_key_exists(self::LEGACY_REGISTRATION, $stored)) {
+			$legacy = (bool) $stored[self::LEGACY_REGISTRATION];
+			foreach ($create_keys as $key) {
+				$settings[$key] = $legacy;
+			}
+		}
+
 		foreach (array_keys($settings) as $key) {
 			if (array_key_exists($key, $stored)) {
 				$settings[$key] = (bool) $stored[$key];
@@ -39,6 +66,18 @@ final class Settings {
 		}
 
 		return $settings;
+	}
+
+	/**
+	 * @return list<string>
+	 */
+	private static function create_keys(): array {
+		return [
+			self::CHECK_SITE_FORM,
+			self::CHECK_WP_LOGIN,
+			self::CHECK_SOCIAL,
+			self::CHECK_ADMIN_NEW,
+		];
 	}
 
 	public static function enabled(string $key): bool {
@@ -56,7 +95,7 @@ final class Settings {
 
 	/**
 	 * @param mixed $input
-	 * @return array{check_registration: bool, check_comments: bool, check_profile: bool}
+	 * @return array<string, bool>
 	 */
 	public static function sanitize($input): array {
 		if (!is_array($input)) {

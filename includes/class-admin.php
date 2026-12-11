@@ -107,9 +107,21 @@ final class Admin {
 
 		$settings = Settings::all();
 		$rows = [
-			Settings::CHECK_REGISTRATION => [
-				'label' => __('Registration', 'email-guard'),
-				'help' => __('Form on the site, wp-login.php, social sign-up, and Users → Add New.', 'email-guard'),
+			Settings::CHECK_SITE_FORM => [
+				'label' => __('Site form', 'email-guard'),
+				'help' => __('Registration form on the site.', 'email-guard'),
+			],
+			Settings::CHECK_WP_LOGIN => [
+				'label' => __('wp-login.php', 'email-guard'),
+				'help' => __('WordPress registration form at wp-login.php.', 'email-guard'),
+			],
+			Settings::CHECK_SOCIAL => [
+				'label' => __('Social sign-up', 'email-guard'),
+				'help' => __('Account created from a social sign-in.', 'email-guard'),
+			],
+			Settings::CHECK_ADMIN_NEW => [
+				'label' => __('Add new user', 'email-guard'),
+				'help' => __('Users → Add New in the admin.', 'email-guard'),
 			],
 			Settings::CHECK_COMMENTS => [
 				'label' => __('Comments', 'email-guard'),

@@ -22,7 +22,7 @@ final class Guard {
 			$errors = new \WP_Error();
 		}
 
-		if (!Settings::enabled(Settings::CHECK_REGISTRATION) || $errors->has_errors()) {
+		if (!Settings::enabled(Settings::CHECK_WP_LOGIN) || $errors->has_errors()) {
 			return $errors;
 		}
 
@@ -70,7 +70,11 @@ final class Guard {
 		}
 
 		$email = isset($user->user_email) ? (string) $user->user_email : '';
-		if (!$this->email_change_should_block($update, $email, isset($user->ID) ? (int) $user->ID : 0)) {
+		if ($update) {
+			if (!$this->email_change_should_block(true, $email, isset($user->ID) ? (int) $user->ID : 0)) {
+				return;
+			}
+		} elseif (!Settings::enabled(Settings::CHECK_ADMIN_NEW) || !Client::is_blacklisted($email)) {
 			return;
 		}
 
@@ -118,11 +122,48 @@ final class Guard {
 			if ($old instanceof \WP_User && strcasecmp($old->user_email, $email) === 0) {
 				return false;
 			}
-		} elseif (!Settings::enabled(Settings::CHECK_REGISTRATION)) {
-			return false;
+		} else {
+			$key = $this->creation_setting_key();
+			if ($key === null || !Settings::enabled($key)) {
+				return false;
+			}
 		}
 
 		return Client::is_blacklisted($email);
+	}
+
+	/**
+	 * Which create-user switch applies to this request.
+	 * Null means this insert is not one of the switched paths.
+	 */
+	private function creation_setting_key(): ?string {
+		$action = '';
+		if (isset($_REQUEST['action'])) {
+			$action = sanitize_key((string) wp_unslash($_REQUEST['action']));
+		}
+
+		if ($action === 'set_async_register') {
+			return Settings::CHECK_SITE_FORM;
+		}
+		if ($action === 'set_async_social_email') {
+			return Settings::CHECK_SOCIAL;
+		}
+
+		$path = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '';
+		$path = trim((string) wp_parse_url($path, PHP_URL_PATH), '/');
+		if (str_starts_with($path, 'auth/')) {
+			return Settings::CHECK_SOCIAL;
+		}
+
+		$pagenow = isset($GLOBALS['pagenow']) ? (string) $GLOBALS['pagenow'] : '';
+		if ($pagenow === 'wp-login.php') {
+			return Settings::CHECK_WP_LOGIN;
+		}
+		if ($pagenow === 'user-new.php') {
+			return Settings::CHECK_ADMIN_NEW;
+		}
+
+		return null;
 	}
 
 	private function error_message(): string {

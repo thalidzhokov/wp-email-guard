@@ -6,7 +6,7 @@
  */
 
 return [
-	'project-id-version' => 'Email Guard 1.0.0',
+	'project-id-version' => 'Email Guard 1.1.0',
 	'language' => 'ru_RU',
 	'plural-forms' => 'nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);',
 	'x-domain' => 'email-guard',
@@ -17,7 +17,14 @@ return [
 		'Settings saved.' => 'Настройки сохранены.',
 		'Save settings' => 'Сохранить настройки',
 		'Registration' => 'Регистрация',
-		'Form on the site, wp-login.php, social sign-up, and Users → Add New.' => 'Форма на сайте, wp-login.php, соцвход и Пользователи → Добавить нового.',
+		'Site form' => 'Форма на сайте',
+		'Registration form on the site.' => 'Форма регистрации на сайте.',
+		'wp-login.php' => 'wp-login.php',
+		'WordPress registration form at wp-login.php.' => 'Форма регистрации WordPress на wp-login.php.',
+		'Social sign-up' => 'Соцвход',
+		'Account created from a social sign-in.' => 'Пользователь, созданный через соцвход.',
+		'Add new user' => 'Новый пользователь',
+		'Users → Add New in the admin.' => 'Пользователи → Добавить нового.',
 		'Comments' => 'Комментарии',
 		'Author email on a comment. For a logged-in user this is the account email.' => 'Почта автора комментария. У вошедшего пользователя это почта аккаунта.',
 		'Email change' => 'Смена почты',

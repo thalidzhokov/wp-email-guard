@@ -16,7 +16,7 @@ WordPress plugin: block registration, comments, and email changes when the addre
 
 - Checks an address with `https://postalon.org/blacklist`
 - A listed domain blocks every mailbox on it
-- Separate switches: **Registration**, **Comments**, **Email change**
+- Separate switches: **Site form**, **wp-login.php**, **Social sign-up**, **Add new user**, **Comments**, **Email change**
 - All three are on until an administrator saves other values
 - If Postalon does not answer, the action is allowed
 - A definite answer is kept for one day
@@ -25,7 +25,7 @@ WordPress plugin: block registration, comments, and email changes when the addre
 - UI: Settings → Email Guard
 - Languages: English (default), Russian (`ru_RU`)
 
-Registration covers the site form, social sign-up, `wp-login.php`, and Users → Add New. The site form calls `wp_insert_user()` directly, so the visitor sees the theme’s generic create error. wp-login and the admin user screens show “This email address cannot be used.”
+The site form calls `wp_insert_user()` directly, so the visitor sees the theme’s generic create error. wp-login.php and Users → Add New show “This email address cannot be used.”
 
 Comments use the author email. A logged-in user is checked by the account email. The site comment toast stays the theme’s generic error; the comment is still rejected.
 
@@ -91,7 +91,7 @@ GPLv2 or later. See `license.txt`.
 
 - Проверка адреса через `https://postalon.org/blacklist`
 - Домен из списка закрывает все ящики на нём
-- Отдельные галочки: **Регистрация**, **Комментарии**, **Смена почты**
+- Отдельные галочки: **Форма на сайте**, **wp-login.php**, **Соцвход**, **Новый пользователь**, **Комментарии**, **Смена почты**
 - Пока администратор не сохранит другое, включены все три
 - Если Postalon не ответил, действие разрешается
 - Точный ответ хранится сутки
@@ -100,7 +100,7 @@ GPLv2 or later. See `license.txt`.
 - UI: Настройки → Email Guard
 - Языки: английский (по умолчанию), русский (`ru_RU`)
 
-Регистрация — форма сайта, соцвход, `wp-login.php` и «Пользователи → Добавить нового». Форма сайта вызывает `wp_insert_user()` напрямую, поэтому посетитель видит общую ошибку темы. На wp-login и в экранах пользователя админки текст: «Этот адрес использовать нельзя.»
+Форма сайта вызывает `wp_insert_user()` напрямую, поэтому посетитель видит общую ошибку темы. На wp-login.php и на экране «Добавить нового» текст: «Этот адрес использовать нельзя.»
 
 Комментарий проверяется по почте автора. У вошедшего это почта аккаунта. Тост на сайте остаётся общей фразой темы; комментарий при этом не сохраняется.
 

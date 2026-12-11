@@ -3,7 +3,7 @@
  * Plugin Name: Email Guard
  * Plugin URI: https://github.com/thalidzhokov/wp-email-guard
  * Description: Blocks registration, comments, and email changes when the address is on the Postalon blacklist.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Albert Thalidzhokov
  * Author URI: https://thalidzhokov.ru
  * Text Domain: email-guard
@@ -16,7 +16,7 @@
 
 defined('ABSPATH') || exit;
 
-define('EMAIL_GUARD_VERSION', '1.0.0');
+define('EMAIL_GUARD_VERSION', '1.1.0');
 define('EMAIL_GUARD_FILE', __FILE__);
 define('EMAIL_GUARD_DIR', plugin_dir_path(__FILE__));
 

@@ -19,7 +19,10 @@ final class Guard_Flow_Test extends Test_Case {
 
 		Settings::save(
 			[
-				'check_registration' => '1',
+				'check_site_form' => '1',
+				'check_wp_login' => '1',
+				'check_social' => '1',
+				'check_admin_new' => '1',
 				'check_comments' => '1',
 				'check_profile' => '1',
 			]
@@ -42,10 +45,10 @@ final class Guard_Flow_Test extends Test_Case {
 		);
 
 		$errors = apply_filters( 'registration_errors', new \WP_Error(), 'eguser', 'ada@listed.test' );
-		$this->assert_true( $this->has_block( $errors ), 'registration rejects a listed address' );
+		$this->assert_true( $this->has_block( $errors ), 'wp-login.php rejects a listed address' );
 
 		$errors = apply_filters( 'registration_errors', new \WP_Error(), 'eguser', 'ada@clean.test' );
-		$this->assert_false( $this->has_block( $errors ), 'registration allows a clean address' );
+		$this->assert_false( $this->has_block( $errors ), 'wp-login.php allows a clean address' );
 
 		$existing = new \WP_Error();
 		$existing->add( 'empty_username', 'missing' );
@@ -54,15 +57,22 @@ final class Guard_Flow_Test extends Test_Case {
 		$this->assert_false( $this->has_block( $errors ), 'existing registration error skips the blacklist' );
 		$this->assert_same( $calls, $this->http_calls(), 'existing registration error does not call Postalon' );
 
-		$blocked_id = wp_insert_user(
-			[
-				'user_login' => 'eg' . strtolower( wp_generate_password( 8, false ) ),
-				'user_pass' => wp_generate_password( 16 ),
-				'user_email' => 'ada@listed.test',
-			]
-		);
-		$this->assert_true( is_wp_error( $blocked_id ), 'wp_insert_user rejects a listed address' );
+		$blocked_id = $this->insert_user( 'ada@listed.test', [ 'action' => 'set_async_register' ] );
+		$this->assert_true( is_wp_error( $blocked_id ), 'site form rejects a listed address' );
 		$this->assert_false( (bool) email_exists( 'ada@listed.test' ), 'listed address is not stored' );
+
+		$plain_id = $this->insert_user( 'ada@listed.test', [] );
+		$this->assert_false( is_wp_error( $plain_id ), 'an insert outside the four paths is allowed' );
+		if ( ! is_wp_error( $plain_id ) ) {
+			$this->track_user( (int) $plain_id );
+			$this->delete_user_by_email( 'ada@listed.test' );
+		}
+
+		$social_id = $this->insert_user( 'ada@listed.test', [ 'action' => 'set_async_social_email' ] );
+		$this->assert_true( is_wp_error( $social_id ), 'social sign-up rejects a listed address' );
+
+		$admin_id = $this->insert_user( 'ada@listed.test', [ 'pagenow' => 'user-new.php' ] );
+		$this->assert_true( is_wp_error( $admin_id ), 'Add New rejects a listed address' );
 
 		$user_id = $this->create_user( 'ada@clean.test' );
 		$this->assert_true( $user_id > 0, 'clean address can register' );
@@ -128,22 +138,15 @@ final class Guard_Flow_Test extends Test_Case {
 
 		Settings::save(
 			[
-				'check_registration' => '',
+				'check_site_form' => '',
 				'check_comments' => '',
-				'check_profile' => '',
+				'check_profile' => '1',
 			]
 		);
 		$this->forget_email( 'ada@listed.test' );
 
-		$open_id = wp_insert_user(
-			[
-				'user_login' => 'eg' . strtolower( wp_generate_password( 8, false ) ),
-				'user_pass' => wp_generate_password( 16 ),
-				'user_email' => 'ada@listed.test',
-				'role' => 'subscriber',
-			]
-		);
-		$this->assert_false( is_wp_error( $open_id ), 'registration check off allows a listed address' );
+		$open_id = $this->insert_user( 'ada@listed.test', [ 'action' => 'set_async_register' ] );
+		$this->assert_false( is_wp_error( $open_id ), 'site form check off allows a listed address' );
 		if ( ! is_wp_error( $open_id ) ) {
 			$this->track_user( (int) $open_id );
 		}
@@ -161,5 +164,43 @@ final class Guard_Flow_Test extends Test_Case {
 
 	private function has_block( mixed $errors ): bool {
 		return $errors instanceof \WP_Error && in_array( 'email_guard_blocked', $errors->get_error_codes(), true );
+	}
+
+	/**
+	 * @param array{action?: string, pagenow?: string} $context
+	 * @return int|\WP_Error
+	 */
+	private function insert_user( string $email, array $context ) {
+		$old_action = $_REQUEST['action'] ?? null;
+		$old_pagenow = $GLOBALS['pagenow'] ?? null;
+
+		if ( isset( $context['action'] ) ) {
+			$_REQUEST['action'] = $context['action'];
+		}
+		if ( isset( $context['pagenow'] ) ) {
+			$GLOBALS['pagenow'] = $context['pagenow'];
+		}
+
+		try {
+			return wp_insert_user(
+				[
+					'user_login' => 'eg' . strtolower( wp_generate_password( 8, false ) ),
+					'user_pass' => wp_generate_password( 16 ),
+					'user_email' => $email,
+					'role' => 'subscriber',
+				]
+			);
+		} finally {
+			if ( $old_action === null ) {
+				unset( $_REQUEST['action'] );
+			} else {
+				$_REQUEST['action'] = $old_action;
+			}
+			if ( $old_pagenow === null ) {
+				unset( $GLOBALS['pagenow'] );
+			} else {
+				$GLOBALS['pagenow'] = $old_pagenow;
+			}
+		}
 	}
 }

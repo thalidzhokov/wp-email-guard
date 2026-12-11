@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Email Guard plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Email Guard 1.0.0\n"
+"Project-Id-Version: Email Guard 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/thalidzhokov/wp-email-guard\n"
 "Last-Translator: Albert Thalidzhokov\n"
 "Language-Team: Russian\n"
@@ -31,8 +31,29 @@ msgstr "Сохранить настройки"
 msgid "Registration"
 msgstr "Регистрация"
 
-msgid "Form on the site, wp-login.php, social sign-up, and Users → Add New."
-msgstr "Форма на сайте, wp-login.php, соцвход и Пользователи → Добавить нового."
+msgid "Site form"
+msgstr "Форма на сайте"
+
+msgid "Registration form on the site."
+msgstr "Форма регистрации на сайте."
+
+msgid "wp-login.php"
+msgstr "wp-login.php"
+
+msgid "WordPress registration form at wp-login.php."
+msgstr "Форма регистрации WordPress на wp-login.php."
+
+msgid "Social sign-up"
+msgstr "Соцвход"
+
+msgid "Account created from a social sign-in."
+msgstr "Пользователь, созданный через соцвход."
+
+msgid "Add new user"
+msgstr "Новый пользователь"
+
+msgid "Users → Add New in the admin."
+msgstr "Пользователи → Добавить нового."
 
 msgid "Comments"
 msgstr "Комментарии"
